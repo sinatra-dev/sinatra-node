@@ -471,7 +471,7 @@ export type CreateTaskRequest = {
      */
     title?: string | null;
     /**
-     * `owner/name` of a repository connected to the workspace. Omit it to let the agent choose.
+     * `owner/name` of a repository connected to the workspace. Omit it to use the workspace's only connected repository, even an empty one; with several, the agent picks.
      */
     repo?: string | null;
     /**
