@@ -559,6 +559,18 @@ export type CreateRecurringTaskRequest = {
      * Whether the owner gets an email when each run's agent finishes or needs a reply. Defaults to `true`.
      */
     notifyByEmail?: boolean;
+    /**
+     * Stop starting runs at this instant. Must be in the future when supplied. `null` removes the end date; omitted on update preserves it. Ended tasks do not count toward the active-task limit.
+     */
+    endsAt?: string | null;
+    /**
+     * A model id from Sinatra's catalog, as for a normal task start. `null` inherits the owner's or workspace's default; on update, omit to keep the saved override. A retired stored model falls back to defaults at run time.
+     */
+    model?: string | null;
+    /**
+     * Reasoning effort supported by the selected model, as for a normal task start. `null` inherits the default effort; on update, omit to keep the saved override.
+     */
+    effort?: string | null;
 };
 
 /**
@@ -698,7 +710,7 @@ export type EmailPreferences = {
  */
 export type Error = {
     /**
-     * A machine-readable code, such as `invalid_prompt`. Branch on this, not on `reason`. New codes can appear. Known codes: `acknowledgement_required`, `actor_not_authorized`, `already_member`, `already_subscribed`, `assigned_to_other`, `bad_request`, `billing_disabled`, `capability_request_not_found`, `capability_target_not_authorized`, `capacity_full`, `code_exchange_failed`, `connection_not_found`, `connector_cap_exceeded`, `connector_label_taken`, `connector_not_found`, `consumed`, `credentials_required`, `customer_missing`, `declined`, `device_auth_not_enabled`, `expired`, `feature_off`, `forbidden`, `github_identity_required`, `github_not_connected`, `github_rate_limited`, `idempotency_conflict`, `illegal_role`, `internal_error`, `invalid_body`, `invalid_code`, `invalid_cursor`, `invalid_effort`, `invalid_idempotency_key`, `invalid_label`, `invalid_limit`, `invalid_model`, `invalid_model_selection`, `invalid_name`, `invalid_override_fragment`, `invalid_pending_connect`, `invalid_project_ref`, `invalid_prompt`, `invalid_provider`, `invalid_repo`, `invalid_secret_header`, `invalid_secret_hosts`, `invalid_secret_name`, `invalid_secret_prefix`, `invalid_secret_value`, `invalid_service_account`, `invalid_status`, `invalid_title`, `invalid_token`, `invalid_token_value`, `invite_delivery_failed`, `invite_limit`, `invite_not_found`, `invite_revoked`, `issue_closed`, `issue_not_found`, `key_validation_failed`, `linear_app_user_missing`, `linear_identity_conflict`, `linear_identity_unlinked`, `linear_not_connected`, `linear_reconnect_required`, `membership_not_found`, `method_not_supported`, `model_key_not_found`, `no_checkout_url`, `no_customer`, `no_portal_url`, `not_an_api_task`, `not_an_issue`, `not_connected`, `not_found`, `not_needs_input`, `not_running`, `owner_left`, `payment_required`, `plan_required`, `plans_not_configured`, `previous_run_active`, `provider_unavailable`, `provider_unreachable`, `recurring_task_limit`, `repo_disabled`, `repo_environments_not_enabled`, `repo_not_found`, `request_not_found`, `request_not_pending`, `revoked`, `secret_cap_exceeded`, `slack_disabled`, `start_failed`, `state_mismatch`, `task_missing`, `telegram_unavailable`, `turn_cap_locked`, `unavailable`, `unsupported_integration`, `unsupported_provider`, `usage_unavailable`, `waiting_for_reply`, `wif_api_disabled`, `wif_impersonate_refused`, `wif_not_workspace_scoped`, `wif_sts_refused`, `workspace_limit`.
+     * A machine-readable code, such as `invalid_prompt`. Branch on this, not on `reason`. New codes can appear. Known codes: `acknowledgement_required`, `actor_not_authorized`, `already_member`, `already_subscribed`, `assigned_to_other`, `bad_request`, `billing_disabled`, `capability_request_not_found`, `capability_target_not_authorized`, `capacity_full`, `code_exchange_failed`, `connection_not_found`, `connector_cap_exceeded`, `connector_label_taken`, `connector_not_found`, `consumed`, `credentials_required`, `customer_missing`, `declined`, `device_auth_not_enabled`, `expired`, `feature_off`, `forbidden`, `github_identity_required`, `github_not_connected`, `github_rate_limited`, `idempotency_conflict`, `illegal_role`, `instructions_too_long`, `internal_error`, `invalid_body`, `invalid_code`, `invalid_cursor`, `invalid_effort`, `invalid_ends_at`, `invalid_idempotency_key`, `invalid_label`, `invalid_limit`, `invalid_model`, `invalid_model_selection`, `invalid_name`, `invalid_override_fragment`, `invalid_pending_connect`, `invalid_project_ref`, `invalid_prompt`, `invalid_provider`, `invalid_query`, `invalid_repo`, `invalid_secret_header`, `invalid_secret_hosts`, `invalid_secret_name`, `invalid_secret_prefix`, `invalid_secret_value`, `invalid_service_account`, `invalid_status`, `invalid_title`, `invalid_token`, `invalid_token_value`, `invite_delivery_failed`, `invite_limit`, `invite_not_found`, `invite_revoked`, `issue_closed`, `issue_not_found`, `key_validation_failed`, `linear_app_user_missing`, `linear_identity_conflict`, `linear_identity_unlinked`, `linear_not_connected`, `linear_reconnect_required`, `membership_not_found`, `method_not_supported`, `model_key_not_found`, `no_checkout_url`, `no_customer`, `no_portal_url`, `not_an_api_task`, `not_an_issue`, `not_connected`, `not_found`, `not_needs_input`, `not_running`, `owner_left`, `payment_required`, `plan_required`, `plans_not_configured`, `previous_run_active`, `provider_unavailable`, `provider_unreachable`, `recurring_task_limit`, `repo_disabled`, `repo_environments_not_enabled`, `repo_not_found`, `request_not_found`, `request_not_pending`, `revoked`, `secret_cap_exceeded`, `slack_disabled`, `start_failed`, `state_mismatch`, `task_ended`, `task_missing`, `telegram_unavailable`, `turn_cap_locked`, `unavailable`, `unsupported_integration`, `unsupported_provider`, `usage_unavailable`, `waiting_for_reply`, `wif_api_disabled`, `wif_impersonate_refused`, `wif_not_workspace_scoped`, `wif_sts_refused`, `workspace_limit`.
      */
     error: string;
     /**
@@ -825,6 +837,66 @@ export type MessageList = {
     next: string | null;
 };
 
+export type PersonalAgentInstructions = {
+    /**
+     * Your trimmed instructions for exactly this scope, or null when none are saved. Never another member's instructions.
+     */
+    instructions: string | null;
+};
+
+export type PersonalAgentInstructionsRequest = {
+    /**
+     * Your private instructions, at most 2000 Unicode code points after trimming. Empty or whitespace-only text clears this scope.
+     */
+    instructions: string;
+};
+
+/**
+ * The authenticated member's secret metadata only. Values, masked suffixes, ciphertext and wrapped keys are never returned.
+ */
+export type PersonalSecret = {
+    id: string;
+    /**
+     * Null for a user-wide secret; otherwise the repository scope.
+     */
+    repoId: string | null;
+    name: string;
+    hosts: Array<string>;
+    header: string;
+    prefix: string;
+    createdAt: string;
+    updatedAt: string;
+};
+
+/**
+ * Supply at least one proxy metadata field. Ownership and scope cannot be changed.
+ */
+export type PersonalSecretPatchRequest = {
+    /**
+     * Allowed proxy target hosts. Required and nonempty on creation; omitted fields retain their stored values on rotation.
+     */
+    hosts?: Array<string>;
+    header?: string;
+    prefix?: string;
+};
+
+export type PersonalSecretPutRequest = {
+    /**
+     * Write-only secret value. Encrypted with workspace and user binding.
+     */
+    value: string;
+    /**
+     * Allowed proxy target hosts. Required and nonempty on creation; omitted fields retain their stored values on rotation.
+     */
+    hosts?: Array<string>;
+    header?: string;
+    prefix?: string;
+};
+
+export type PersonalSecrets = {
+    secrets: Array<PersonalSecret>;
+};
+
 /**
  * The pull request a task opened.
  */
@@ -840,7 +912,7 @@ export type PullRequest = {
 };
 
 /**
- * A recurring task: a prompt that starts a task on a schedule, as the member who created it, until someone pauses or deletes it.
+ * A recurring task: a prompt that starts a task on a schedule, as the member who created it, until its end date or someone pauses or deletes it.
  */
 export type RecurringTask = {
     /**
@@ -880,7 +952,19 @@ export type RecurringTask = {
      */
     notifyByEmail: boolean;
     /**
-     * When the next scheduled run starts. `null` while paused.
+     * Stop starting runs at this instant. Must be in the future when supplied. `null` removes the end date; omitted on update preserves it. Ended tasks do not count toward the active-task limit.
+     */
+    endsAt: string | null;
+    /**
+     * A model id from Sinatra's catalog, as for a normal task start. `null` inherits the owner's or workspace's default; on update, omit to keep the saved override. A retired stored model falls back to defaults at run time.
+     */
+    model: string | null;
+    /**
+     * Reasoning effort supported by the selected model, as for a normal task start. `null` inherits the default effort; on update, omit to keep the saved override.
+     */
+    effort: string | null;
+    /**
+     * When the next scheduled run starts. `null` while paused, ended, or when the next occurrence is at or after the end date.
      */
     nextRunAt: string | null;
     /**
@@ -1007,7 +1091,19 @@ export type RecurringTaskList = {
          */
         notifyByEmail: boolean;
         /**
-         * When the next scheduled run starts. `null` while paused.
+         * Stop starting runs at this instant. Must be in the future when supplied. `null` removes the end date; omitted on update preserves it. Ended tasks do not count toward the active-task limit.
+         */
+        endsAt: string | null;
+        /**
+         * A model id from Sinatra's catalog, as for a normal task start. `null` inherits the owner's or workspace's default; on update, omit to keep the saved override. A retired stored model falls back to defaults at run time.
+         */
+        model: string | null;
+        /**
+         * Reasoning effort supported by the selected model, as for a normal task start. `null` inherits the default effort; on update, omit to keep the saved override.
+         */
+        effort: string | null;
+        /**
+         * When the next scheduled run starts. `null` while paused, ended, or when the next occurrence is at or after the end date.
          */
         nextRunAt: string | null;
         /**
@@ -1063,6 +1159,18 @@ export type RecurringTaskRequest = {
      * Whether the owner gets an email when each run's agent finishes or needs a reply. Defaults to `true`.
      */
     notifyByEmail?: boolean;
+    /**
+     * Stop starting runs at this instant. Must be in the future when supplied. `null` removes the end date; omitted on update preserves it. Ended tasks do not count toward the active-task limit.
+     */
+    endsAt?: string | null;
+    /**
+     * A model id from Sinatra's catalog, as for a normal task start. `null` inherits the owner's or workspace's default; on update, omit to keep the saved override. A retired stored model falls back to defaults at run time.
+     */
+    model?: string | null;
+    /**
+     * Reasoning effort supported by the selected model, as for a normal task start. `null` inherits the default effort; on update, omit to keep the saved override.
+     */
+    effort?: string | null;
 };
 
 export type RecurringTaskResponse = {
@@ -1180,6 +1288,49 @@ export type RecurringTaskRunError = {
      * The run as recorded, with its `outcome` and `reason`, when one was made.
      */
     run?: RecurringTaskRun | null;
+};
+
+/**
+ * Current task owner's secret metadata only. No value, masked suffix, ciphertext or wrapped key is returned.
+ */
+export type RecurringTaskSecret = {
+    id: string;
+    recurringTaskId: string;
+    name: string;
+    hosts: Array<string>;
+    header: string;
+    prefix: string;
+    createdAt: string;
+    updatedAt: string;
+};
+
+/**
+ * Supply at least one proxy metadata field. Does not change the value or ownership.
+ */
+export type RecurringTaskSecretPatchRequest = {
+    /**
+     * Allowed proxy target hosts. Required and nonempty on creation; omitted fields retain their stored values on rotation.
+     */
+    hosts?: Array<string>;
+    header?: string;
+    prefix?: string;
+};
+
+export type RecurringTaskSecretPutRequest = {
+    /**
+     * Write-only value, encrypted with workspace, recurring task and name binding.
+     */
+    value: string;
+    /**
+     * Allowed proxy target hosts. Required and nonempty on creation; omitted fields retain their stored values on rotation.
+     */
+    hosts?: Array<string>;
+    header?: string;
+    prefix?: string;
+};
+
+export type RecurringTaskSecrets = {
+    secrets: Array<RecurringTaskSecret>;
 };
 
 /**
@@ -2073,6 +2224,897 @@ export type SubscriptionsUsage200 = {
  */
 export type IdempotencyKey = string;
 
+export type RecurringTaskSecretsListSecretsData = {
+    body?: never;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The recurring task's id, from `GET /v1/workspaces/{workspaceId}/recurring-tasks`. Not the id of a task a run started.
+         */
+        taskId: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/recurring-tasks/{taskId}/secrets';
+};
+
+export type RecurringTaskSecretsListSecretsErrors = {
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Forbidden. The `error` code says which:
+     *
+     * - `actor_not_authorized`: Your workspace role can't do this.
+     */
+    403: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The task or workspace is absent, you are not a member, or recurring tasks are disabled.
+     */
+    404: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type RecurringTaskSecretsListSecretsError = RecurringTaskSecretsListSecretsErrors[keyof RecurringTaskSecretsListSecretsErrors];
+
+export type RecurringTaskSecretsListSecretsResponses = {
+    /**
+     * Metadata only.
+     */
+    200: RecurringTaskSecrets;
+};
+
+export type RecurringTaskSecretsListSecretsResponse = RecurringTaskSecretsListSecretsResponses[keyof RecurringTaskSecretsListSecretsResponses];
+
+export type RecurringTaskSecretsDeleteSecretData = {
+    body?: never;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The recurring task's id, from `GET /v1/workspaces/{workspaceId}/recurring-tasks`. Not the id of a task a run started.
+         */
+        taskId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/recurring-tasks/{taskId}/secrets/{name}';
+};
+
+export type RecurringTaskSecretsDeleteSecretErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Forbidden. The `error` code says which:
+     *
+     * - `actor_not_authorized`: Your workspace role can't do this.
+     */
+    403: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type RecurringTaskSecretsDeleteSecretError = RecurringTaskSecretsDeleteSecretErrors[keyof RecurringTaskSecretsDeleteSecretErrors];
+
+export type RecurringTaskSecretsDeleteSecretResponses = {
+    /**
+     * Deleted. No response body.
+     */
+    204: void;
+};
+
+export type RecurringTaskSecretsDeleteSecretResponse = RecurringTaskSecretsDeleteSecretResponses[keyof RecurringTaskSecretsDeleteSecretResponses];
+
+export type RecurringTaskSecretsPatchSecretData = {
+    body: RecurringTaskSecretPatchRequest;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The recurring task's id, from `GET /v1/workspaces/{workspaceId}/recurring-tasks`. Not the id of a task a run started.
+         */
+        taskId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/recurring-tasks/{taskId}/secrets/{name}';
+};
+
+export type RecurringTaskSecretsPatchSecretErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     * - `invalid_body`: The body doesn't name an issue. Send `source` with `id` for Linear, or with `repo` and `number` for GitHub, as JSON with `Content-Type: application/json`.
+     * - `invalid_secret_header`: The proxy header name is invalid.
+     * - `invalid_secret_hosts`: Set at least one valid allowed proxy host.
+     * - `invalid_secret_prefix`: The proxy header prefix is invalid.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Forbidden. The `error` code says which:
+     *
+     * - `actor_not_authorized`: Your workspace role can't do this.
+     */
+    403: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type RecurringTaskSecretsPatchSecretError = RecurringTaskSecretsPatchSecretErrors[keyof RecurringTaskSecretsPatchSecretErrors];
+
+export type RecurringTaskSecretsPatchSecretResponses = {
+    /**
+     * Updated metadata only.
+     */
+    200: RecurringTaskSecret;
+};
+
+export type RecurringTaskSecretsPatchSecretResponse = RecurringTaskSecretsPatchSecretResponses[keyof RecurringTaskSecretsPatchSecretResponses];
+
+export type RecurringTaskSecretsPutSecretData = {
+    body: RecurringTaskSecretPutRequest;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The recurring task's id, from `GET /v1/workspaces/{workspaceId}/recurring-tasks`. Not the id of a task a run started.
+         */
+        taskId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/recurring-tasks/{taskId}/secrets/{name}';
+};
+
+export type RecurringTaskSecretsPutSecretErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     * - `invalid_body`: The body doesn't name an issue. Send `source` with `id` for Linear, or with `repo` and `number` for GitHub, as JSON with `Content-Type: application/json`.
+     * - `invalid_secret_header`: The proxy header name is invalid.
+     * - `invalid_secret_hosts`: Set at least one valid allowed proxy host.
+     * - `invalid_secret_name`: The secret name is invalid or reserved.
+     * - `invalid_secret_prefix`: The proxy header prefix is invalid.
+     * - `invalid_secret_value`: The secret value is empty or too large.
+     * - `secret_cap_exceeded`: This repository has reached its secret limit.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Forbidden. The `error` code says which:
+     *
+     * - `actor_not_authorized`: Your workspace role can't do this.
+     */
+    403: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type RecurringTaskSecretsPutSecretError = RecurringTaskSecretsPutSecretErrors[keyof RecurringTaskSecretsPutSecretErrors];
+
+export type RecurringTaskSecretsPutSecretResponses = {
+    /**
+     * Saved metadata only.
+     */
+    200: RecurringTaskSecret;
+};
+
+export type RecurringTaskSecretsPutSecretResponse = RecurringTaskSecretsPutSecretResponses[keyof RecurringTaskSecretsPutSecretResponses];
+
+export type PersonalSecretsWorkspaceListData = {
+    body?: never;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/personal-secrets';
+};
+
+export type PersonalSecretsWorkspaceListErrors = {
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     */
+    404: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type PersonalSecretsWorkspaceListError = PersonalSecretsWorkspaceListErrors[keyof PersonalSecretsWorkspaceListErrors];
+
+export type PersonalSecretsWorkspaceListResponses = {
+    /**
+     * Your secret metadata only.
+     */
+    200: PersonalSecrets;
+};
+
+export type PersonalSecretsWorkspaceListResponse = PersonalSecretsWorkspaceListResponses[keyof PersonalSecretsWorkspaceListResponses];
+
+export type PersonalSecretsWorkspaceDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/personal-secrets/{name}';
+};
+
+export type PersonalSecretsWorkspaceDeleteErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: Your secret is absent in this scope, or the workspace is absent or you are not a member.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type PersonalSecretsWorkspaceDeleteError = PersonalSecretsWorkspaceDeleteErrors[keyof PersonalSecretsWorkspaceDeleteErrors];
+
+export type PersonalSecretsWorkspaceDeleteResponses = {
+    /**
+     * Deleted. There is no response body.
+     */
+    204: void;
+};
+
+export type PersonalSecretsWorkspaceDeleteResponse = PersonalSecretsWorkspaceDeleteResponses[keyof PersonalSecretsWorkspaceDeleteResponses];
+
+export type PersonalSecretsWorkspacePatchData = {
+    body: PersonalSecretPatchRequest;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/personal-secrets/{name}';
+};
+
+export type PersonalSecretsWorkspacePatchErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     * - `invalid_body`: The body doesn't name an issue. Send `source` with `id` for Linear, or with `repo` and `number` for GitHub, as JSON with `Content-Type: application/json`.
+     * - `invalid_secret_header`: The proxy header name is invalid.
+     * - `invalid_secret_hosts`: Set at least one valid allowed proxy host.
+     * - `invalid_secret_prefix`: The proxy header prefix is invalid.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: Your secret is absent in this scope, or the workspace is absent or you are not a member.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type PersonalSecretsWorkspacePatchError = PersonalSecretsWorkspacePatchErrors[keyof PersonalSecretsWorkspacePatchErrors];
+
+export type PersonalSecretsWorkspacePatchResponses = {
+    /**
+     * Updated metadata only.
+     */
+    200: PersonalSecret;
+};
+
+export type PersonalSecretsWorkspacePatchResponse = PersonalSecretsWorkspacePatchResponses[keyof PersonalSecretsWorkspacePatchResponses];
+
+export type PersonalSecretsWorkspacePutData = {
+    body: PersonalSecretPutRequest;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/personal-secrets/{name}';
+};
+
+export type PersonalSecretsWorkspacePutErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     * - `invalid_body`: The body doesn't name an issue. Send `source` with `id` for Linear, or with `repo` and `number` for GitHub, as JSON with `Content-Type: application/json`.
+     * - `invalid_secret_header`: The proxy header name is invalid.
+     * - `invalid_secret_hosts`: Set at least one valid allowed proxy host.
+     * - `invalid_secret_name`: The secret name is invalid or reserved.
+     * - `invalid_secret_prefix`: The proxy header prefix is invalid.
+     * - `invalid_secret_value`: The secret value is empty or too large.
+     * - `secret_cap_exceeded`: You have reached the personal secret limit for this scope.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type PersonalSecretsWorkspacePutError = PersonalSecretsWorkspacePutErrors[keyof PersonalSecretsWorkspacePutErrors];
+
+export type PersonalSecretsWorkspacePutResponses = {
+    /**
+     * Saved metadata only; no value material.
+     */
+    200: PersonalSecret;
+};
+
+export type PersonalSecretsWorkspacePutResponse = PersonalSecretsWorkspacePutResponses[keyof PersonalSecretsWorkspacePutResponses];
+
+export type PersonalSecretsRepositoryListData = {
+    body?: never;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The repository id from the repos data in GET /v1/workspaces/{workspaceId}.
+         */
+        repoId: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/repos/{repoId}/personal-secrets';
+};
+
+export type PersonalSecretsRepositoryListErrors = {
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     * - `repo_not_found`: The repository does not exist in this workspace.
+     */
+    404: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type PersonalSecretsRepositoryListError = PersonalSecretsRepositoryListErrors[keyof PersonalSecretsRepositoryListErrors];
+
+export type PersonalSecretsRepositoryListResponses = {
+    /**
+     * Your secret metadata only.
+     */
+    200: PersonalSecrets;
+};
+
+export type PersonalSecretsRepositoryListResponse = PersonalSecretsRepositoryListResponses[keyof PersonalSecretsRepositoryListResponses];
+
+export type PersonalSecretsRepositoryDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The repository id from the repos data in GET /v1/workspaces/{workspaceId}.
+         */
+        repoId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/repos/{repoId}/personal-secrets/{name}';
+};
+
+export type PersonalSecretsRepositoryDeleteErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: Your secret is absent in this scope, or the workspace is absent or you are not a member.
+     * - `repo_not_found`: The repository does not exist in this workspace.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type PersonalSecretsRepositoryDeleteError = PersonalSecretsRepositoryDeleteErrors[keyof PersonalSecretsRepositoryDeleteErrors];
+
+export type PersonalSecretsRepositoryDeleteResponses = {
+    /**
+     * Deleted. There is no response body.
+     */
+    204: void;
+};
+
+export type PersonalSecretsRepositoryDeleteResponse = PersonalSecretsRepositoryDeleteResponses[keyof PersonalSecretsRepositoryDeleteResponses];
+
+export type PersonalSecretsRepositoryPatchData = {
+    body: PersonalSecretPatchRequest;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The repository id from the repos data in GET /v1/workspaces/{workspaceId}.
+         */
+        repoId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/repos/{repoId}/personal-secrets/{name}';
+};
+
+export type PersonalSecretsRepositoryPatchErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     * - `invalid_body`: The body doesn't name an issue. Send `source` with `id` for Linear, or with `repo` and `number` for GitHub, as JSON with `Content-Type: application/json`.
+     * - `invalid_secret_header`: The proxy header name is invalid.
+     * - `invalid_secret_hosts`: Set at least one valid allowed proxy host.
+     * - `invalid_secret_prefix`: The proxy header prefix is invalid.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: Your secret is absent in this scope, or the workspace is absent or you are not a member.
+     * - `repo_not_found`: The repository does not exist in this workspace.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type PersonalSecretsRepositoryPatchError = PersonalSecretsRepositoryPatchErrors[keyof PersonalSecretsRepositoryPatchErrors];
+
+export type PersonalSecretsRepositoryPatchResponses = {
+    /**
+     * Updated metadata only.
+     */
+    200: PersonalSecret;
+};
+
+export type PersonalSecretsRepositoryPatchResponse = PersonalSecretsRepositoryPatchResponses[keyof PersonalSecretsRepositoryPatchResponses];
+
+export type PersonalSecretsRepositoryPutData = {
+    body: PersonalSecretPutRequest;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+        /**
+         * The repository id from the repos data in GET /v1/workspaces/{workspaceId}.
+         */
+        repoId: string;
+        /**
+         * The secret's environment-variable name.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/v1/workspaces/{workspaceId}/repos/{repoId}/personal-secrets/{name}';
+};
+
+export type PersonalSecretsRepositoryPutErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     * - `invalid_body`: The body doesn't name an issue. Send `source` with `id` for Linear, or with `repo` and `number` for GitHub, as JSON with `Content-Type: application/json`.
+     * - `invalid_secret_header`: The proxy header name is invalid.
+     * - `invalid_secret_hosts`: Set at least one valid allowed proxy host.
+     * - `invalid_secret_name`: The secret name is invalid or reserved.
+     * - `invalid_secret_prefix`: The proxy header prefix is invalid.
+     * - `invalid_secret_value`: The secret value is empty or too large.
+     * - `secret_cap_exceeded`: You have reached the personal secret limit for this scope.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     * - `repo_not_found`: The repository does not exist in this workspace.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type PersonalSecretsRepositoryPutError = PersonalSecretsRepositoryPutErrors[keyof PersonalSecretsRepositoryPutErrors];
+
+export type PersonalSecretsRepositoryPutResponses = {
+    /**
+     * Saved metadata only; no value material.
+     */
+    200: PersonalSecret;
+};
+
+export type PersonalSecretsRepositoryPutResponse = PersonalSecretsRepositoryPutResponses[keyof PersonalSecretsRepositoryPutResponses];
+
 export type ReposGetConfigData = {
     body?: never;
     path: {
@@ -2440,7 +3482,7 @@ export type ReposDeleteSecretData = {
          */
         repoId: string;
         /**
-         * The repository secret's environment-variable name.
+         * The secret's environment-variable name.
          */
         name: string;
     };
@@ -2523,7 +3565,7 @@ export type ReposPatchSecretData = {
          */
         repoId: string;
         /**
-         * The repository secret's environment-variable name.
+         * The secret's environment-variable name.
          */
         name: string;
     };
@@ -2610,7 +3652,7 @@ export type ReposPutSecretData = {
          */
         repoId: string;
         /**
-         * The repository secret's environment-variable name.
+         * The secret's environment-variable name.
          */
         name: string;
     };
@@ -3771,6 +4813,145 @@ export type WorkspaceModelsRemoveKeyResponses = {
 };
 
 export type WorkspaceModelsRemoveKeyResponse = WorkspaceModelsRemoveKeyResponses[keyof WorkspaceModelsRemoveKeyResponses];
+
+export type WorkspacesGetPersonalAgentInstructionsData = {
+    body?: never;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+    };
+    query?: {
+        /**
+         * The stable repository id in this workspace. Omit for your global instructions.
+         */
+        repoId?: string;
+    };
+    url: '/v1/workspaces/{workspaceId}/personal-agent-instructions';
+};
+
+export type WorkspacesGetPersonalAgentInstructionsErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `invalid_query`: Send only an optional nonempty repoId.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     * - `repo_not_found`: The repository does not exist in this workspace.
+     */
+    404: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type WorkspacesGetPersonalAgentInstructionsError = WorkspacesGetPersonalAgentInstructionsErrors[keyof WorkspacesGetPersonalAgentInstructionsErrors];
+
+export type WorkspacesGetPersonalAgentInstructionsResponses = {
+    /**
+     * Your instructions for the selected scope, or null.
+     */
+    200: PersonalAgentInstructions;
+};
+
+export type WorkspacesGetPersonalAgentInstructionsResponse = WorkspacesGetPersonalAgentInstructionsResponses[keyof WorkspacesGetPersonalAgentInstructionsResponses];
+
+export type WorkspacesSetPersonalAgentInstructionsData = {
+    body: PersonalAgentInstructionsRequest;
+    path: {
+        /**
+         * The workspace's id, from `GET /v1/me`.
+         */
+        workspaceId: string;
+    };
+    query?: {
+        /**
+         * The stable repository id in this workspace. Omit for your global instructions.
+         */
+        repoId?: string;
+    };
+    url: '/v1/workspaces/{workspaceId}/personal-agent-instructions';
+};
+
+export type WorkspacesSetPersonalAgentInstructionsErrors = {
+    /**
+     * Bad request. The `error` code says which:
+     *
+     * - `bad_request`: The body isn't valid JSON, or is empty.
+     * - `instructions_too_long`: Trimmed instructions exceed 2000 Unicode code points.
+     * - `invalid_body`: Send only instructions as a string.
+     * - `invalid_query`: Send only an optional nonempty repoId.
+     */
+    400: Error;
+    /**
+     * Unauthorized. The `error` code says which:
+     *
+     * - `invalid_token`: The token is missing, malformed, expired or revoked, or it's an OAuth access token issued for Sinatra's MCP server rather than this API.
+     */
+    401: Error;
+    /**
+     * Not found. The `error` code says which:
+     *
+     * - `not_found`: The workspace doesn't exist, or you aren't a member of it. The API answers 404 and never 403, so it doesn't reveal which workspaces exist.
+     * - `repo_not_found`: The repository does not exist in this workspace.
+     */
+    404: Error;
+    /**
+     * Payload too large. The `error` code says which:
+     *
+     * - `bad_request`: The body is too large.
+     */
+    413: Error;
+    /**
+     * Unsupported media type. The `error` code says which:
+     *
+     * - `bad_request`: The body's `Content-Type` isn't one the API reads. Send JSON with `Content-Type: application/json`.
+     */
+    415: Error;
+    /**
+     * Too many requests. The `error` code says which:
+     *
+     * - `bad_request`: You're over the request rate limit: 600 GET requests a minute, or 120 POST, PUT, PATCH or DELETE requests a minute, per token and per endpoint. Wait the seconds in the `Retry-After` header, then retry.
+     */
+    429: Error;
+    /**
+     * Internal server error. The `error` code says which:
+     *
+     * - `internal_error`: Something went wrong on Sinatra's side. Retry; if it keeps happening, share the `x-request-id` header with support.
+     */
+    500: Error;
+};
+
+export type WorkspacesSetPersonalAgentInstructionsError = WorkspacesSetPersonalAgentInstructionsErrors[keyof WorkspacesSetPersonalAgentInstructionsErrors];
+
+export type WorkspacesSetPersonalAgentInstructionsResponses = {
+    /**
+     * Your saved instructions, or null after clearing.
+     */
+    200: PersonalAgentInstructions;
+};
+
+export type WorkspacesSetPersonalAgentInstructionsResponse = WorkspacesSetPersonalAgentInstructionsResponses[keyof WorkspacesSetPersonalAgentInstructionsResponses];
 
 export type WorkspacesGetReviewExternalPrsData = {
     body?: never;
@@ -6704,7 +7885,10 @@ export type RecurringTasksCreateErrors = {
      * Bad request. The `error` code says which:
      *
      * - `bad_request`: The body isn't valid JSON, or is empty.
-     * - `invalid_body`: The body has a field that isn't documented or has the wrong type, `cadence` or `timezone` is invalid, or `cadence` or `timezone` is missing.
+     * - `invalid_body`: The body has a field that isn't documented or has the wrong type, `cadence` or `timezone` is invalid or missing, or `endsAt` is not an ISO timestamp or null.
+     * - `invalid_effort`: `effort` isn't supported by the task's selected engine and model. `reason` says what to fix.
+     * - `invalid_ends_at`: The end date must be in the future.
+     * - `invalid_model`: `model` isn't a model Sinatra offers.
      * - `invalid_prompt`: `prompt` is empty after trimming, or the first message a run sends, the prompt under two lines naming the recurring task and the run's time, is over 100,000 characters. Also answered when `prompt` is missing.
      * - `invalid_title`: `name` is `null`, not a string, empty, or over 200 characters after trimming.
      */
@@ -6727,7 +7911,7 @@ export type RecurringTasksCreateErrors = {
      * - `credentials_required`: You have no model connected in this workspace (`refusal` is `own_credentials_required`), so Sinatra can't run the task. `reason` says what to do and ends with `billingUrl`, your model credentials settings. Before this code existed the same refusal was `payment_required`.
      * - `github_not_connected`: The workspace's GitHub App installation is suspended (`refusal` is `suspended`). `reason` says what to do and ends with `settingsUrl`, the installation's page on GitHub. A workspace not connected to GitHub at all isn't refused: runs name no repository.
      * - `payment_required`: The workspace's subscription is past due (`refusal` is `subscription_inactive`), so new tasks are paused until a workspace owner updates the card. `reason` says what to do and ends with `billingUrl`, the workspace's billing settings.
-     * - `recurring_task_limit`: The owner already has 10 recurring tasks in this workspace that aren't paused. Pause or delete one first.
+     * - `recurring_task_limit`: The owner already has 20 recurring tasks in this workspace that aren't paused or ended. Pause or delete one first.
      */
     409: Error;
     /**
@@ -6943,7 +8127,10 @@ export type RecurringTasksUpdateErrors = {
      * Bad request. The `error` code says which:
      *
      * - `bad_request`: The body isn't valid JSON, or is empty.
-     * - `invalid_body`: The body has a field that isn't documented or has the wrong type, or `cadence` or `timezone` is invalid.
+     * - `invalid_body`: The body has a field that isn't documented or has the wrong type, `cadence` or `timezone` is invalid, or `endsAt` is not an ISO timestamp or null.
+     * - `invalid_effort`: `effort` isn't supported by the task's selected engine and model. `reason` says what to fix.
+     * - `invalid_ends_at`: The end date must be in the future.
+     * - `invalid_model`: `model` isn't a model Sinatra offers.
      * - `invalid_prompt`: `prompt` is empty after trimming, or the first message a run sends, the prompt under two lines naming the recurring task and the run's time, is over 100,000 characters.
      * - `invalid_title`: `name` is `null`, not a string, empty, or over 200 characters after trimming.
      */
@@ -6972,6 +8159,7 @@ export type RecurringTasksUpdateErrors = {
      * - `credentials_required`: You have no model connected in this workspace (`refusal` is `own_credentials_required`), so Sinatra can't run the task. `reason` says what to do and ends with `billingUrl`, your model credentials settings. Before this code existed the same refusal was `payment_required`.
      * - `github_not_connected`: The workspace's GitHub App installation is suspended (`refusal` is `suspended`). `reason` says what to do and ends with `settingsUrl`, the installation's page on GitHub. A workspace not connected to GitHub at all isn't refused: runs name no repository.
      * - `payment_required`: The workspace's subscription is past due (`refusal` is `subscription_inactive`), so new tasks are paused until a workspace owner updates the card. `reason` says what to do and ends with `billingUrl`, the workspace's billing settings.
+     * - `recurring_task_limit`: The owner already has 20 recurring tasks in this workspace that aren't paused or ended. Pause or delete one first.
      */
     409: Error;
     /**
@@ -7145,7 +8333,7 @@ export type RecurringTasksResumeErrors = {
     /**
      * Conflict. The `error` code says which:
      *
-     * - `recurring_task_limit`: The owner already has 10 recurring tasks in this workspace that aren't paused. Pause or delete one first.
+     * - `recurring_task_limit`: The owner already has 20 recurring tasks in this workspace that aren't paused or ended. Pause or delete one first.
      */
     409: Error;
     /**
@@ -7243,6 +8431,7 @@ export type RecurringTasksRunErrors = {
      * - `payment_required`: The workspace's subscription is past due (`refusal` is `subscription_inactive`), so new tasks are paused until a workspace owner updates the card. `reason` says what to do and ends with `billingUrl`, the workspace's billing settings.
      * - `previous_run_active`: An earlier run's task is still running or queued, or another run is still starting. Try again once it finishes.
      * - `start_failed`: The run couldn't start before the recurring task's next scheduled time.
+     * - `task_ended`: The recurring task has reached its end date. Set a future end date or clear it before running again.
      * - `task_missing`: The recurring task was deleted while the run was starting.
      * - `turn_cap_locked`: An earlier run's task stopped at the Free plan's 60-minute limit. Open it to continue it or dismiss it, then try again.
      * - `waiting_for_reply`: An earlier run's task is waiting for a reply. Answer it or dismiss it, then try again.

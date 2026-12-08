@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { BillingCheckoutData, BillingCheckoutErrors, BillingCheckoutResponses, BillingPortalData, BillingPortalErrors, BillingPortalResponses, BillingStatusData, BillingStatusErrors, BillingStatusResponses, ConnectorsConnectData, ConnectorsConnectErrors, ConnectorsConnectResponses, ConnectorsConnectWithWifData, ConnectorsConnectWithWifErrors, ConnectorsConnectWithWifResponses, ConnectorsDisconnectData, ConnectorsDisconnectErrors, ConnectorsDisconnectResponses, ConnectorsListData, ConnectorsListErrors, ConnectorsListResponses, IntegrationsConnectData, IntegrationsConnectErrors, IntegrationsConnectResponses, MeGetAccountData, MeGetAccountErrors, MeGetAccountResponses, MeGetData, MeGetEmailPreferencesData, MeGetEmailPreferencesErrors, MeGetEmailPreferencesResponses, MeGetErrors, MeGetResponses, MeRevokeTokenData, MeRevokeTokenErrors, MeRevokeTokenResponses, MessagesCreateData, MessagesCreateErrors, MessagesCreateResponses, MessagesListData, MessagesListErrors, MessagesListResponses, MeUpdateEmailPreferencesData, MeUpdateEmailPreferencesErrors, MeUpdateEmailPreferencesResponses, RecurringTasksCreateData, RecurringTasksCreateErrors, RecurringTasksCreateResponses, RecurringTasksDeleteData, RecurringTasksDeleteErrors, RecurringTasksDeleteResponses, RecurringTasksGetData, RecurringTasksGetErrors, RecurringTasksGetResponses, RecurringTasksListData, RecurringTasksListErrors, RecurringTasksListResponses, RecurringTasksPauseData, RecurringTasksPauseErrors, RecurringTasksPauseResponses, RecurringTasksResumeData, RecurringTasksResumeErrors, RecurringTasksResumeResponses, RecurringTasksRunData, RecurringTasksRunErrors, RecurringTasksRunResponses, RecurringTasksUpdateData, RecurringTasksUpdateErrors, RecurringTasksUpdateResponses, ReposClearOverrideData, ReposClearOverrideErrors, ReposClearOverrideResponses, ReposDeleteSecretData, ReposDeleteSecretErrors, ReposDeleteSecretResponses, ReposDismissCapabilityRequestData, ReposDismissCapabilityRequestErrors, ReposDismissCapabilityRequestResponses, ReposGetCapabilityRequestsData, ReposGetCapabilityRequestsErrors, ReposGetCapabilityRequestsResponses, ReposGetConfigData, ReposGetConfigErrors, ReposGetConfigResponses, ReposGetEnvironmentData, ReposGetEnvironmentErrors, ReposGetEnvironmentResponses, ReposGetStatusesData, ReposGetStatusesErrors, ReposGetStatusesResponses, RepositoriesGetReviewExternalPrsData, RepositoriesGetReviewExternalPrsErrors, RepositoriesGetReviewExternalPrsResponses, RepositoriesSetReviewExternalPrsData, RepositoriesSetReviewExternalPrsErrors, RepositoriesSetReviewExternalPrsResponses, ReposListSecretsData, ReposListSecretsErrors, ReposListSecretsResponses, ReposPatchSecretData, ReposPatchSecretErrors, ReposPatchSecretResponses, ReposPreflightData, ReposPreflightErrors, ReposPreflightResponses, ReposPutSecretData, ReposPutSecretErrors, ReposPutSecretResponses, ReposSetOverrideData, ReposSetOverrideErrors, ReposSetOverrideResponses, SubscriptionsCompleteData, SubscriptionsCompleteErrors, SubscriptionsCompleteResponses, SubscriptionsListData, SubscriptionsListErrors, SubscriptionsListResponses, SubscriptionsPollData, SubscriptionsPollErrors, SubscriptionsPollResponses, SubscriptionsRemoveData, SubscriptionsRemoveErrors, SubscriptionsRemoveResponses, SubscriptionsStartData, SubscriptionsStartErrors, SubscriptionsStartResponses, SubscriptionsUpdateData, SubscriptionsUpdateErrors, SubscriptionsUpdateResponses, SubscriptionsUsageData, SubscriptionsUsageErrors, SubscriptionsUsageResponses, TasksCreateData, TasksCreateErrors, TasksCreateResponses, TasksDismissData, TasksDismissErrors, TasksDismissResponses, TasksGetData, TasksGetErrors, TasksGetResponses, TasksListData, TasksListErrors, TasksListResponses, TasksStopData, TasksStopErrors, TasksStopResponses, TicketsDelegateData, TicketsDelegateErrors, TicketsDelegateResponses, TicketsSearchData, TicketsSearchErrors, TicketsSearchResponses, WorkspaceAccessApproveRequestData, WorkspaceAccessApproveRequestErrors, WorkspaceAccessApproveRequestResponses, WorkspaceAccessCreateInviteData, WorkspaceAccessCreateInviteErrors, WorkspaceAccessCreateInviteResponses, WorkspaceAccessDenyRequestData, WorkspaceAccessDenyRequestErrors, WorkspaceAccessDenyRequestResponses, WorkspaceAccessLeaveData, WorkspaceAccessLeaveErrors, WorkspaceAccessLeaveResponses, WorkspaceAccessListData, WorkspaceAccessListErrors, WorkspaceAccessListResponses, WorkspaceAccessRemoveMemberData, WorkspaceAccessRemoveMemberErrors, WorkspaceAccessRemoveMemberResponses, WorkspaceAccessResendInviteData, WorkspaceAccessResendInviteErrors, WorkspaceAccessResendInviteResponses, WorkspaceAccessRevokeInviteData, WorkspaceAccessRevokeInviteErrors, WorkspaceAccessRevokeInviteResponses, WorkspaceAccessSetRoleData, WorkspaceAccessSetRoleErrors, WorkspaceAccessSetRoleResponses, WorkspaceAccessTransferOwnerData, WorkspaceAccessTransferOwnerErrors, WorkspaceAccessTransferOwnerResponses, WorkspaceModelsAddKeyData, WorkspaceModelsAddKeyErrors, WorkspaceModelsAddKeyResponses, WorkspaceModelsClearDefaultData, WorkspaceModelsClearDefaultErrors, WorkspaceModelsClearDefaultResponses, WorkspaceModelsGetDefaultData, WorkspaceModelsGetDefaultErrors, WorkspaceModelsGetDefaultResponses, WorkspaceModelsListKeysData, WorkspaceModelsListKeysErrors, WorkspaceModelsListKeysResponses, WorkspaceModelsRemoveKeyData, WorkspaceModelsRemoveKeyErrors, WorkspaceModelsRemoveKeyResponses, WorkspaceModelsSetDefaultData, WorkspaceModelsSetDefaultErrors, WorkspaceModelsSetDefaultResponses, WorkspacesCreateData, WorkspacesCreateErrors, WorkspacesCreateResponses, WorkspacesGetData, WorkspacesGetErrors, WorkspacesGetResponses, WorkspacesGetReviewExternalPrsData, WorkspacesGetReviewExternalPrsErrors, WorkspacesGetReviewExternalPrsResponses, WorkspacesSetReviewExternalPrsData, WorkspacesSetReviewExternalPrsErrors, WorkspacesSetReviewExternalPrsResponses } from './types.gen';
+import type { BillingCheckoutData, BillingCheckoutErrors, BillingCheckoutResponses, BillingPortalData, BillingPortalErrors, BillingPortalResponses, BillingStatusData, BillingStatusErrors, BillingStatusResponses, ConnectorsConnectData, ConnectorsConnectErrors, ConnectorsConnectResponses, ConnectorsConnectWithWifData, ConnectorsConnectWithWifErrors, ConnectorsConnectWithWifResponses, ConnectorsDisconnectData, ConnectorsDisconnectErrors, ConnectorsDisconnectResponses, ConnectorsListData, ConnectorsListErrors, ConnectorsListResponses, IntegrationsConnectData, IntegrationsConnectErrors, IntegrationsConnectResponses, MeGetAccountData, MeGetAccountErrors, MeGetAccountResponses, MeGetData, MeGetEmailPreferencesData, MeGetEmailPreferencesErrors, MeGetEmailPreferencesResponses, MeGetErrors, MeGetResponses, MeRevokeTokenData, MeRevokeTokenErrors, MeRevokeTokenResponses, MessagesCreateData, MessagesCreateErrors, MessagesCreateResponses, MessagesListData, MessagesListErrors, MessagesListResponses, MeUpdateEmailPreferencesData, MeUpdateEmailPreferencesErrors, MeUpdateEmailPreferencesResponses, PersonalSecretsRepositoryDeleteData, PersonalSecretsRepositoryDeleteErrors, PersonalSecretsRepositoryDeleteResponses, PersonalSecretsRepositoryListData, PersonalSecretsRepositoryListErrors, PersonalSecretsRepositoryListResponses, PersonalSecretsRepositoryPatchData, PersonalSecretsRepositoryPatchErrors, PersonalSecretsRepositoryPatchResponses, PersonalSecretsRepositoryPutData, PersonalSecretsRepositoryPutErrors, PersonalSecretsRepositoryPutResponses, PersonalSecretsWorkspaceDeleteData, PersonalSecretsWorkspaceDeleteErrors, PersonalSecretsWorkspaceDeleteResponses, PersonalSecretsWorkspaceListData, PersonalSecretsWorkspaceListErrors, PersonalSecretsWorkspaceListResponses, PersonalSecretsWorkspacePatchData, PersonalSecretsWorkspacePatchErrors, PersonalSecretsWorkspacePatchResponses, PersonalSecretsWorkspacePutData, PersonalSecretsWorkspacePutErrors, PersonalSecretsWorkspacePutResponses, RecurringTasksCreateData, RecurringTasksCreateErrors, RecurringTasksCreateResponses, RecurringTasksDeleteData, RecurringTasksDeleteErrors, RecurringTasksDeleteResponses, RecurringTaskSecretsDeleteSecretData, RecurringTaskSecretsDeleteSecretErrors, RecurringTaskSecretsDeleteSecretResponses, RecurringTaskSecretsListSecretsData, RecurringTaskSecretsListSecretsErrors, RecurringTaskSecretsListSecretsResponses, RecurringTaskSecretsPatchSecretData, RecurringTaskSecretsPatchSecretErrors, RecurringTaskSecretsPatchSecretResponses, RecurringTaskSecretsPutSecretData, RecurringTaskSecretsPutSecretErrors, RecurringTaskSecretsPutSecretResponses, RecurringTasksGetData, RecurringTasksGetErrors, RecurringTasksGetResponses, RecurringTasksListData, RecurringTasksListErrors, RecurringTasksListResponses, RecurringTasksPauseData, RecurringTasksPauseErrors, RecurringTasksPauseResponses, RecurringTasksResumeData, RecurringTasksResumeErrors, RecurringTasksResumeResponses, RecurringTasksRunData, RecurringTasksRunErrors, RecurringTasksRunResponses, RecurringTasksUpdateData, RecurringTasksUpdateErrors, RecurringTasksUpdateResponses, ReposClearOverrideData, ReposClearOverrideErrors, ReposClearOverrideResponses, ReposDeleteSecretData, ReposDeleteSecretErrors, ReposDeleteSecretResponses, ReposDismissCapabilityRequestData, ReposDismissCapabilityRequestErrors, ReposDismissCapabilityRequestResponses, ReposGetCapabilityRequestsData, ReposGetCapabilityRequestsErrors, ReposGetCapabilityRequestsResponses, ReposGetConfigData, ReposGetConfigErrors, ReposGetConfigResponses, ReposGetEnvironmentData, ReposGetEnvironmentErrors, ReposGetEnvironmentResponses, ReposGetStatusesData, ReposGetStatusesErrors, ReposGetStatusesResponses, RepositoriesGetReviewExternalPrsData, RepositoriesGetReviewExternalPrsErrors, RepositoriesGetReviewExternalPrsResponses, RepositoriesSetReviewExternalPrsData, RepositoriesSetReviewExternalPrsErrors, RepositoriesSetReviewExternalPrsResponses, ReposListSecretsData, ReposListSecretsErrors, ReposListSecretsResponses, ReposPatchSecretData, ReposPatchSecretErrors, ReposPatchSecretResponses, ReposPreflightData, ReposPreflightErrors, ReposPreflightResponses, ReposPutSecretData, ReposPutSecretErrors, ReposPutSecretResponses, ReposSetOverrideData, ReposSetOverrideErrors, ReposSetOverrideResponses, SubscriptionsCompleteData, SubscriptionsCompleteErrors, SubscriptionsCompleteResponses, SubscriptionsListData, SubscriptionsListErrors, SubscriptionsListResponses, SubscriptionsPollData, SubscriptionsPollErrors, SubscriptionsPollResponses, SubscriptionsRemoveData, SubscriptionsRemoveErrors, SubscriptionsRemoveResponses, SubscriptionsStartData, SubscriptionsStartErrors, SubscriptionsStartResponses, SubscriptionsUpdateData, SubscriptionsUpdateErrors, SubscriptionsUpdateResponses, SubscriptionsUsageData, SubscriptionsUsageErrors, SubscriptionsUsageResponses, TasksCreateData, TasksCreateErrors, TasksCreateResponses, TasksDismissData, TasksDismissErrors, TasksDismissResponses, TasksGetData, TasksGetErrors, TasksGetResponses, TasksListData, TasksListErrors, TasksListResponses, TasksStopData, TasksStopErrors, TasksStopResponses, TicketsDelegateData, TicketsDelegateErrors, TicketsDelegateResponses, TicketsSearchData, TicketsSearchErrors, TicketsSearchResponses, WorkspaceAccessApproveRequestData, WorkspaceAccessApproveRequestErrors, WorkspaceAccessApproveRequestResponses, WorkspaceAccessCreateInviteData, WorkspaceAccessCreateInviteErrors, WorkspaceAccessCreateInviteResponses, WorkspaceAccessDenyRequestData, WorkspaceAccessDenyRequestErrors, WorkspaceAccessDenyRequestResponses, WorkspaceAccessLeaveData, WorkspaceAccessLeaveErrors, WorkspaceAccessLeaveResponses, WorkspaceAccessListData, WorkspaceAccessListErrors, WorkspaceAccessListResponses, WorkspaceAccessRemoveMemberData, WorkspaceAccessRemoveMemberErrors, WorkspaceAccessRemoveMemberResponses, WorkspaceAccessResendInviteData, WorkspaceAccessResendInviteErrors, WorkspaceAccessResendInviteResponses, WorkspaceAccessRevokeInviteData, WorkspaceAccessRevokeInviteErrors, WorkspaceAccessRevokeInviteResponses, WorkspaceAccessSetRoleData, WorkspaceAccessSetRoleErrors, WorkspaceAccessSetRoleResponses, WorkspaceAccessTransferOwnerData, WorkspaceAccessTransferOwnerErrors, WorkspaceAccessTransferOwnerResponses, WorkspaceModelsAddKeyData, WorkspaceModelsAddKeyErrors, WorkspaceModelsAddKeyResponses, WorkspaceModelsClearDefaultData, WorkspaceModelsClearDefaultErrors, WorkspaceModelsClearDefaultResponses, WorkspaceModelsGetDefaultData, WorkspaceModelsGetDefaultErrors, WorkspaceModelsGetDefaultResponses, WorkspaceModelsListKeysData, WorkspaceModelsListKeysErrors, WorkspaceModelsListKeysResponses, WorkspaceModelsRemoveKeyData, WorkspaceModelsRemoveKeyErrors, WorkspaceModelsRemoveKeyResponses, WorkspaceModelsSetDefaultData, WorkspaceModelsSetDefaultErrors, WorkspaceModelsSetDefaultResponses, WorkspacesCreateData, WorkspacesCreateErrors, WorkspacesCreateResponses, WorkspacesGetData, WorkspacesGetErrors, WorkspacesGetPersonalAgentInstructionsData, WorkspacesGetPersonalAgentInstructionsErrors, WorkspacesGetPersonalAgentInstructionsResponses, WorkspacesGetResponses, WorkspacesGetReviewExternalPrsData, WorkspacesGetReviewExternalPrsErrors, WorkspacesGetReviewExternalPrsResponses, WorkspacesSetPersonalAgentInstructionsData, WorkspacesSetPersonalAgentInstructionsErrors, WorkspacesSetPersonalAgentInstructionsResponses, WorkspacesSetReviewExternalPrsData, WorkspacesSetReviewExternalPrsErrors, WorkspacesSetReviewExternalPrsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,162 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+/**
+ * List recurring task secret metadata
+ *
+ * Only the task's current owner may list secret names and proxy metadata, even if another member is a workspace admin or owner. Requires the recurring tasks rollout. No secret value, hint, ciphertext or wrapped key is returned.
+ */
+export const recurringTaskSecretsListSecrets = <ThrowOnError extends boolean = false>(options: Options<RecurringTaskSecretsListSecretsData, ThrowOnError>): RequestResult<RecurringTaskSecretsListSecretsResponses, RecurringTaskSecretsListSecretsErrors, ThrowOnError> => (options.client ?? client).get<RecurringTaskSecretsListSecretsResponses, RecurringTaskSecretsListSecretsErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/recurring-tasks/{taskId}/secrets',
+    ...options
+});
+
+/**
+ * Remove a recurring task secret
+ *
+ * Current task owner only, even for workspace admins. Requires the recurring tasks rollout. Removes the secret and invalidates its proxy bindings; an absent secret returns 404.
+ */
+export const recurringTaskSecretsDeleteSecret = <ThrowOnError extends boolean = false>(options: Options<RecurringTaskSecretsDeleteSecretData, ThrowOnError>): RequestResult<RecurringTaskSecretsDeleteSecretResponses, RecurringTaskSecretsDeleteSecretErrors, ThrowOnError> => (options.client ?? client).delete<RecurringTaskSecretsDeleteSecretResponses, RecurringTaskSecretsDeleteSecretErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/recurring-tasks/{taskId}/secrets/{name}',
+    ...options
+});
+
+/**
+ * Edit recurring task secret proxy metadata
+ *
+ * Current task owner only. Requires the recurring tasks rollout. Supply at least one of hosts, header or prefix without reading or changing the value. At least one allowed host must remain. Task and owner cannot be changed.
+ */
+export const recurringTaskSecretsPatchSecret = <ThrowOnError extends boolean = false>(options: Options<RecurringTaskSecretsPatchSecretData, ThrowOnError>): RequestResult<RecurringTaskSecretsPatchSecretResponses, RecurringTaskSecretsPatchSecretErrors, ThrowOnError> => (options.client ?? client).patch<RecurringTaskSecretsPatchSecretResponses, RecurringTaskSecretsPatchSecretErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/recurring-tasks/{taskId}/secrets/{name}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create or rotate a recurring task secret
+ *
+ * Current task owner only; workspace administrators have no override. Requires the recurring tasks rollout. Values are write-only and encrypted with workspace, task and name binding. Creation requires nonempty allowed hosts. Omitted proxy fields retain their stored values on rotation. Sinatra variables take precedence over task secrets, which take precedence over personal and repository secrets.
+ */
+export const recurringTaskSecretsPutSecret = <ThrowOnError extends boolean = false>(options: Options<RecurringTaskSecretsPutSecretData, ThrowOnError>): RequestResult<RecurringTaskSecretsPutSecretResponses, RecurringTaskSecretsPutSecretErrors, ThrowOnError> => (options.client ?? client).put<RecurringTaskSecretsPutSecretResponses, RecurringTaskSecretsPutSecretErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/recurring-tasks/{taskId}/secrets/{name}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List your workspace-scoped personal secret metadata
+ *
+ * Any current workspace member can list only their own secret names and proxy metadata. Only user-wide secrets are included; repository-scoped secrets are listed separately. No value, masked suffix, ciphertext or wrapped key is returned. Ownership is always the authenticated user.
+ */
+export const personalSecretsWorkspaceList = <ThrowOnError extends boolean = false>(options: Options<PersonalSecretsWorkspaceListData, ThrowOnError>): RequestResult<PersonalSecretsWorkspaceListResponses, PersonalSecretsWorkspaceListErrors, ThrowOnError> => (options.client ?? client).get<PersonalSecretsWorkspaceListResponses, PersonalSecretsWorkspaceListErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/personal-secrets',
+    ...options
+});
+
+/**
+ * Delete your workspace-scoped personal secret
+ *
+ * Any current workspace member can delete only their own secret in this scope. Other members' secrets are unaffected. An absent own secret returns 404.
+ */
+export const personalSecretsWorkspaceDelete = <ThrowOnError extends boolean = false>(options: Options<PersonalSecretsWorkspaceDeleteData, ThrowOnError>): RequestResult<PersonalSecretsWorkspaceDeleteResponses, PersonalSecretsWorkspaceDeleteErrors, ThrowOnError> => (options.client ?? client).delete<PersonalSecretsWorkspaceDeleteResponses, PersonalSecretsWorkspaceDeleteErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/personal-secrets/{name}',
+    ...options
+});
+
+/**
+ * Edit your workspace-scoped personal secret metadata
+ *
+ * Any current workspace member can edit their own secret's allowed hosts, header or prefix without reading or changing the stored value. At least one field and at least one allowed host are required. Ownership and scope cannot be changed.
+ */
+export const personalSecretsWorkspacePatch = <ThrowOnError extends boolean = false>(options: Options<PersonalSecretsWorkspacePatchData, ThrowOnError>): RequestResult<PersonalSecretsWorkspacePatchResponses, PersonalSecretsWorkspacePatchErrors, ThrowOnError> => (options.client ?? client).patch<PersonalSecretsWorkspacePatchResponses, PersonalSecretsWorkspacePatchErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/personal-secrets/{name}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create or rotate your workspace-scoped personal secret
+ *
+ * Any current workspace member can create or rotate their own secret, never another member's. Creation requires nonempty allowed hosts; omitted proxy fields retain their stored values on rotation. Values are write-only and encrypted with workspace and user binding. Ownership cannot be supplied or changed.
+ */
+export const personalSecretsWorkspacePut = <ThrowOnError extends boolean = false>(options: Options<PersonalSecretsWorkspacePutData, ThrowOnError>): RequestResult<PersonalSecretsWorkspacePutResponses, PersonalSecretsWorkspacePutErrors, ThrowOnError> => (options.client ?? client).put<PersonalSecretsWorkspacePutResponses, PersonalSecretsWorkspacePutErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/personal-secrets/{name}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List your repository-scoped personal secret metadata
+ *
+ * Any current workspace member can list only their own secret names and proxy metadata. Only secrets for this repository are included; user-wide secrets are listed separately. No value, masked suffix, ciphertext or wrapped key is returned. Ownership is always the authenticated user.
+ */
+export const personalSecretsRepositoryList = <ThrowOnError extends boolean = false>(options: Options<PersonalSecretsRepositoryListData, ThrowOnError>): RequestResult<PersonalSecretsRepositoryListResponses, PersonalSecretsRepositoryListErrors, ThrowOnError> => (options.client ?? client).get<PersonalSecretsRepositoryListResponses, PersonalSecretsRepositoryListErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/repos/{repoId}/personal-secrets',
+    ...options
+});
+
+/**
+ * Delete your repository-scoped personal secret
+ *
+ * Any current workspace member can delete only their own secret in this scope. Other members' secrets are unaffected. An absent own secret returns 404.
+ */
+export const personalSecretsRepositoryDelete = <ThrowOnError extends boolean = false>(options: Options<PersonalSecretsRepositoryDeleteData, ThrowOnError>): RequestResult<PersonalSecretsRepositoryDeleteResponses, PersonalSecretsRepositoryDeleteErrors, ThrowOnError> => (options.client ?? client).delete<PersonalSecretsRepositoryDeleteResponses, PersonalSecretsRepositoryDeleteErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/repos/{repoId}/personal-secrets/{name}',
+    ...options
+});
+
+/**
+ * Edit your repository-scoped personal secret metadata
+ *
+ * Any current workspace member can edit their own secret's allowed hosts, header or prefix without reading or changing the stored value. At least one field and at least one allowed host are required. Ownership and scope cannot be changed.
+ */
+export const personalSecretsRepositoryPatch = <ThrowOnError extends boolean = false>(options: Options<PersonalSecretsRepositoryPatchData, ThrowOnError>): RequestResult<PersonalSecretsRepositoryPatchResponses, PersonalSecretsRepositoryPatchErrors, ThrowOnError> => (options.client ?? client).patch<PersonalSecretsRepositoryPatchResponses, PersonalSecretsRepositoryPatchErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/repos/{repoId}/personal-secrets/{name}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Create or rotate your repository-scoped personal secret
+ *
+ * Any current workspace member can create or rotate their own secret, never another member's. Creation requires nonempty allowed hosts; omitted proxy fields retain their stored values on rotation. Values are write-only and encrypted with workspace and user binding. Ownership cannot be supplied or changed.
+ */
+export const personalSecretsRepositoryPut = <ThrowOnError extends boolean = false>(options: Options<PersonalSecretsRepositoryPutData, ThrowOnError>): RequestResult<PersonalSecretsRepositoryPutResponses, PersonalSecretsRepositoryPutErrors, ThrowOnError> => (options.client ?? client).put<PersonalSecretsRepositoryPutResponses, PersonalSecretsRepositoryPutErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/repos/{repoId}/personal-secrets/{name}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * Read repository configuration
@@ -301,6 +457,32 @@ export const workspaceModelsRemoveKey = <ThrowOnError extends boolean = false>(o
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/v1/workspaces/{workspaceId}/model-credentials/{provider}',
     ...options
+});
+
+/**
+ * Read your personal agent instructions
+ *
+ * Any workspace member can read only their own instructions. Omit repoId for your global scope, or supply a stable repository id for exactly that scope. No fallback to global instructions is applied.
+ */
+export const workspacesGetPersonalAgentInstructions = <ThrowOnError extends boolean = false>(options: Options<WorkspacesGetPersonalAgentInstructionsData, ThrowOnError>): RequestResult<WorkspacesGetPersonalAgentInstructionsResponses, WorkspacesGetPersonalAgentInstructionsErrors, ThrowOnError> => (options.client ?? client).get<WorkspacesGetPersonalAgentInstructionsResponses, WorkspacesGetPersonalAgentInstructionsErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/personal-agent-instructions',
+    ...options
+});
+
+/**
+ * Set your personal agent instructions
+ *
+ * Any workspace member can replace only their own instructions for the selected scope. Omit repoId for global instructions. Trims whitespace; empty clears. Each scope allows 2000 Unicode code points. Changes apply on the next task-owner turn, never other users' tasks or PR reviews. Personal instructions have lower precedence than Sinatra, workspace and repository instructions.
+ */
+export const workspacesSetPersonalAgentInstructions = <ThrowOnError extends boolean = false>(options: Options<WorkspacesSetPersonalAgentInstructionsData, ThrowOnError>): RequestResult<WorkspacesSetPersonalAgentInstructionsResponses, WorkspacesSetPersonalAgentInstructionsErrors, ThrowOnError> => (options.client ?? client).put<WorkspacesSetPersonalAgentInstructionsResponses, WorkspacesSetPersonalAgentInstructionsErrors, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/v1/workspaces/{workspaceId}/personal-agent-instructions',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -849,7 +1031,7 @@ export const subscriptionsComplete = <ThrowOnError extends boolean = false>(opti
 /**
  * List recurring tasks
  *
- * Lists the workspace's recurring tasks, newest first, each with its owner, its most recent run and when it next runs. Any workspace member can list them. A recurring task starts a task on its schedule, as the member who created it, until someone pauses or deletes it.
+ * Lists the workspace's recurring tasks, newest first, each with its owner, its most recent run and when it next runs. Any workspace member can list them. A recurring task starts a task on its schedule, as the member who created it, until its end date or someone pauses or deletes it.
  */
 export const recurringTasksList = <ThrowOnError extends boolean = false>(options: Options<RecurringTasksListData, ThrowOnError>): RequestResult<RecurringTasksListResponses, RecurringTasksListErrors, ThrowOnError> => (options.client ?? client).get<RecurringTasksListResponses, RecurringTasksListErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -860,7 +1042,7 @@ export const recurringTasksList = <ThrowOnError extends boolean = false>(options
 /**
  * Create a recurring task
  *
- * Creates a prompt that starts a task on a schedule. Any workspace member can create one, and owns what they create: every run starts a task as them, the way a start from this API does, with no repository named. A member can have up to 10 recurring tasks that aren't paused in a workspace. `name` defaults to the prompt's first line and `notifyByEmail` to `true`. Model access, billing and the GitHub connection are checked now and again at every run; a full queue doesn't stop a create.
+ * Creates a prompt that starts a task on a schedule. Any workspace member can create one, and owns what they create: every run starts a task as them, the way a start from this API does, with no repository named. A member can have up to 20 recurring tasks that aren't paused or ended in a workspace. `endsAt` is an optional future instant; `null` means no end date. `name` defaults to the prompt's first line and `notifyByEmail` to `true`. Model access, billing and the GitHub connection are checked now and again at every run; a full queue doesn't stop a create.
  */
 export const recurringTasksCreate = <ThrowOnError extends boolean = false>(options: Options<RecurringTasksCreateData, ThrowOnError>): RequestResult<RecurringTasksCreateResponses, RecurringTasksCreateErrors, ThrowOnError> => (options.client ?? client).post<RecurringTasksCreateResponses, RecurringTasksCreateErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -897,7 +1079,7 @@ export const recurringTasksGet = <ThrowOnError extends boolean = false>(options:
 /**
  * Edit a recurring task
  *
- * Changes a recurring task's name, prompt, schedule, time zone or email setting. Only the owner can edit it. Fields you leave out stay as they are, and a paused recurring task stays paused. Model access, billing and the GitHub connection are checked again, as for a create. Runs already made keep the prompt and name they had.
+ * Changes a recurring task's name, prompt, model, effort, schedule, time zone, end date or email setting. Only the owner can edit it. Fields you leave out stay as they are; `null` clears a model or effort override to inherit defaults, and a paused recurring task stays paused. A supplied `endsAt` must be in the future, or `null` to clear it. Extending or clearing an ended task's end date makes it active again, subject to the active-task limit. Model access, billing and the GitHub connection are checked again, as for a create. Runs already made keep the prompt and name they had.
  */
 export const recurringTasksUpdate = <ThrowOnError extends boolean = false>(options: Options<RecurringTasksUpdateData, ThrowOnError>): RequestResult<RecurringTasksUpdateResponses, RecurringTasksUpdateErrors, ThrowOnError> => (options.client ?? client).patch<RecurringTasksUpdateResponses, RecurringTasksUpdateErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -923,7 +1105,7 @@ export const recurringTasksPause = <ThrowOnError extends boolean = false>(option
 /**
  * Resume a recurring task
  *
- * Turns a paused recurring task's scheduled runs back on, from the next scheduled time. Only the owner can resume it. A resumed recurring task counts toward the owner's 10 that aren't paused.
+ * Turns a paused recurring task's scheduled runs back on, from the next scheduled time. Only the owner can resume it. A resumed recurring task counts toward the owner's 20 that aren't paused or ended. Resuming does not change its end date.
  */
 export const recurringTasksResume = <ThrowOnError extends boolean = false>(options: Options<RecurringTasksResumeData, ThrowOnError>): RequestResult<RecurringTasksResumeResponses, RecurringTasksResumeErrors, ThrowOnError> => (options.client ?? client).post<RecurringTasksResumeResponses, RecurringTasksResumeErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
