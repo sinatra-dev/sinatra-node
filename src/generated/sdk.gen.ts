@@ -889,7 +889,7 @@ export const messagesList = <ThrowOnError extends boolean = false>(options: Opti
  *
  * Any member of the workspace can follow up on a task started from the API, CLI, MCP or dashboard. Follow up on other tasks, such as Linear or GitHub issues, where they started; here they return `409 not_an_api_task`. A task that has been idle for a while picks up again when you follow up.
  *
- * A message sent while the agent is working doesn't reach it. It waits and starts the next agent. A message isn't refused when the workspace is running as many agents at a time as its plan allows: the agent it starts takes a place in the queue, and if the queue is full, the refusal appears in the task's conversation instead.
+ * A message sent while the agent is working doesn't reach it. It waits and starts the next agent. If the working agent runs out of model quota, the waiting messages from whoever started it don't run: the error in the conversation says how many. Send them again with a new `Idempotency-Key`. A message isn't refused when the workspace is running as many agents at a time as its plan allows: the agent it starts takes a place in the queue, and if the queue is full, the refusal appears in the task's conversation instead.
  *
  * Send an `Idempotency-Key` so a retry is safe: a message retried with the same key is sent once. Keys belong to their sender, so two people using the same key send two messages. The key becomes the message's `messageId`.
  *
