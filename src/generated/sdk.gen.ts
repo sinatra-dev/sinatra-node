@@ -1079,7 +1079,7 @@ export const recurringTasksGet = <ThrowOnError extends boolean = false>(options:
 /**
  * Edit a recurring task
  *
- * Changes a recurring task's name, prompt, model, effort, schedule, time zone, end date or email setting. Only the owner can edit it. Fields you leave out stay as they are; `null` clears a model or effort override to inherit defaults, and a paused recurring task stays paused. A supplied `endsAt` must be in the future, or `null` to clear it. Extending or clearing an ended task's end date makes it active again, subject to the active-task limit. Model access, billing and the GitHub connection are checked again, as for a create. Runs already made keep the prompt and name they had.
+ * Changes a recurring task's name, prompt, model, effort, schedule, time zone, end date or email setting. The owner or a workspace owner or admin can edit it; it keeps running as its owner. Fields you leave out stay as they are; `null` clears a model or effort override to inherit defaults, and a paused recurring task stays paused. A supplied `endsAt` must be in the future, or `null` to clear it. Extending or clearing an ended task's end date makes it active again, subject to the active-task limit. Model access, billing and the GitHub connection are checked again, as for a create. Runs already made keep the prompt and name they had.
  */
 export const recurringTasksUpdate = <ThrowOnError extends boolean = false>(options: Options<RecurringTasksUpdateData, ThrowOnError>): RequestResult<RecurringTasksUpdateResponses, RecurringTasksUpdateErrors, ThrowOnError> => (options.client ?? client).patch<RecurringTasksUpdateResponses, RecurringTasksUpdateErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -1105,7 +1105,7 @@ export const recurringTasksPause = <ThrowOnError extends boolean = false>(option
 /**
  * Resume a recurring task
  *
- * Turns a paused recurring task's scheduled runs back on, from the next scheduled time. Only the owner can resume it. A resumed recurring task counts toward the owner's 20 that aren't paused or ended. Resuming does not change its end date.
+ * Turns a paused recurring task's scheduled runs back on, from the next scheduled time. The owner or a workspace owner or admin can resume it. A resumed recurring task counts toward the owner's 20 that aren't paused or ended. Resuming does not change its end date.
  */
 export const recurringTasksResume = <ThrowOnError extends boolean = false>(options: Options<RecurringTasksResumeData, ThrowOnError>): RequestResult<RecurringTasksResumeResponses, RecurringTasksResumeErrors, ThrowOnError> => (options.client ?? client).post<RecurringTasksResumeResponses, RecurringTasksResumeErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
@@ -1116,7 +1116,7 @@ export const recurringTasksResume = <ThrowOnError extends boolean = false>(optio
 /**
  * Run a recurring task now
  *
- * Starts one run of a recurring task now, without changing its schedule. Only the owner can run it, and the run's task is theirs. It works while the recurring task is paused, and doesn't resume it. A run doesn't start while an earlier run's task is still running, queued or waiting for a reply, and starting it goes through the same model access, billing, GitHub and queue checks as a start from this API. When the run doesn't start, the error body's `run` is the run as recorded, with its `outcome` and `reason`.
+ * Starts one run of a recurring task now, without changing its schedule. The owner or a workspace owner or admin can run it, and the run's task is the owner's. It works while the recurring task is paused, and doesn't resume it. A run doesn't start while an earlier run's task is still running, queued or waiting for a reply, and starting it goes through the same model access, billing, GitHub and queue checks as a start from this API. When the run doesn't start, the error body's `run` is the run as recorded, with its `outcome` and `reason`.
  */
 export const recurringTasksRun = <ThrowOnError extends boolean = false>(options: Options<RecurringTasksRunData, ThrowOnError>): RequestResult<RecurringTasksRunResponses, RecurringTasksRunErrors, ThrowOnError> => (options.client ?? client).post<RecurringTasksRunResponses, RecurringTasksRunErrors, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
